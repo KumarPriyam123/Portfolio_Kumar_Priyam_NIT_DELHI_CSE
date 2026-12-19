@@ -29,6 +29,7 @@ const SPANS: Record<number, number[]> = {
   4: [7, 5, 5, 7],
   5: [7, 5, 4, 4, 4],
   6: [7, 5, 5, 7, 6, 6],
+  7: [7, 5, 5, 7, 4, 4, 4],
 };
 
 export default function WorkGrid({ variant, headingId }: { variant: 'home' | 'index'; headingId: string }) {
@@ -86,7 +87,7 @@ export default function WorkGrid({ variant, headingId }: { variant: 'home' | 'in
                 </button>
               </>
             ) : (
-              <span>Six systems across software, AI and data. Most of them are more than one.</span>
+              <span>Seven systems across software, AI and data. Most of them are more than one.</span>
             )}
           </p>
         </div>

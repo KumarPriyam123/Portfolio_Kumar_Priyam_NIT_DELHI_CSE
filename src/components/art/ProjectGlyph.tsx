@@ -19,6 +19,25 @@ const GLYPHS: Record<string, () => React.ReactNode> = {
       <circle cx={14} cy={58} r={2.5} className="kp-g__dot" />
     </>
   ),
+  // A case moving through its stages, and the loop back to the requester.
+  credresolve: () => {
+    const flow = 'M12 44 L52 44 L92 44';
+    const loop = 'M92 44 C 92 14, 12 14, 12 44';
+    return (
+      <>
+        <path d={loop} className="kp-g__line kp-g__line--thin" />
+        <path d={flow} className="kp-g__line" />
+        {pkt(flow, 0, 2.4)}
+        {pkt(loop, 1.2, 2.4)}
+        {[12, 52].map((x, i) => (
+          <circle key={x} cx={x} cy={44} r={4} className="kp-fire" style={{ ['--dl' as string]: `${i * 0.8}s`, ['--dur' as string]: '2.4s' }} />
+        ))}
+        <circle cx={92} cy={44} r={6} className="kp-g__ring" />
+        <path d="M89 44 l2 2.5 l4 -5" className="kp-g__line kp-g__line--hot" />
+        <path d="M44 56 h16 M48 62 h8" className="kp-g__line kp-g__line--thin" />
+      </>
+    );
+  },
   // A queue that advances one token at a time.
   clinicq: () => (
     <>
