@@ -53,6 +53,46 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'credresolve',
+    title: 'CredResolve: Autonomous AI Product and Engineering Agent',
+    description:
+      'An AI agent that owns ops requests end to end: it asks only what it cannot look up, then ships a tested fix PR for bugs or an approved PRD and tickets for features.',
+    tags: [
+      'Python',
+      'FastAPI',
+      'Google Gemini',
+      'NVIDIA NIM',
+      'React 19',
+      'PostgreSQL',
+      'Azure Container Apps',
+      'GitHub Actions',
+    ],
+    category: 'fullstack',
+    problem:
+      'Business teams report problems in vague words ("the dashboard numbers are wrong", "we need AI") and engineering loses days working out what they mean, whether it is a bug, a config rule or a feature, and who still owes what. Most AI assistants answer once and forget; nobody owns the request until the requester says it is solved.',
+    approach:
+      'Every request becomes a durable case (conversation, facts with sources, classification history, evidence, decisions). A hand-written function-calling loop on Gemini reads the knowledge base, logs, data and code before asking, then asks at most two sharp questions. Bugs go through competing hypotheses tested with read-only tools against a sandbox app, a proposed fix, the sandbox test suite and a pull request, with up to three attempts before escalating. Features go through a versioned PRD built only from agreed decisions, with conflicts raised for a person instead of overwritten. Every proposed tool call passes a YAML policy engine (roles, budgets, approvals, forbidden tools), and the audit log is hash-chained.',
+    outcome:
+      'Live on Azure Container Apps with PostgreSQL and Key Vault, redeployed by GitHub Actions on every merge. Passed 23 of 25 scenarios on the first official live evaluation (the five from the brief, variants with injected faults, unseen problems), and all 25 after fixing the two failures. Gemini tiers fall back to NVIDIA NIM when the free quota runs out, so the demo keeps working.',
+    githubUrl: 'https://github.com/KumarPriyam123/Autonomous-AI-Product-Engineering-Agent_Kumar-Priyam',
+    liveUrl: 'https://credresolve-app.mangofield-cd719088.eastasia.azurecontainerapps.io',
+    metrics: [
+      { value: '23/25', label: 'live evals, first pass' },
+      { value: '2', label: 'questions, at most' },
+      { value: 'Live', label: 'on Azure' },
+    ],
+    highlights: [
+      'Checks the knowledge base, logs and data before asking, then asks at most two questions and challenges vague words',
+      'Classifies each request (bug, feature, enhancement, config, duplicate) with a reason and reclassifies on new evidence, keeping every version',
+      'Bug path: hypotheses tied to SQL, log and code evidence, a fix proposed as edits, the sandbox tests run, then a pull request; escalates with a report after three failed attempts',
+      'Feature path: problem, users, impact and success metric first, a versioned PRD, conflicts with agreed decisions raised for a person, approval, then tickets',
+      'Owns the case after delivery: chases approvals and answers, tracks tickets and PRs, asks the requester to confirm, reopens when it is not solved, and turns corrections into lessons',
+      'The LLM proposes, the policy disposes: a YAML policy engine gates every tool call, no tool writes production, every step is traced with cost and latency',
+      'Tiered Gemini models with retries and a fallback chain to NVIDIA NIM; 25-scenario eval harness with deterministic checks and an LLM judge',
+      'Azure Container Apps, PostgreSQL Flexible Server and Key Vault from Bicep; GitHub Actions deploys on every merge through a federated credential, no stored Azure password',
+    ],
+  },
+  {
     slug: 'clinicq',
     title: 'ClinicQ: WhatsApp Virtual Queue for Clinics',
     description:

@@ -55,7 +55,7 @@ export const ROLES: Role[] = [
       { k: 'Multi-agent RL', v: 'RAG as a Dec-POMDP: over-search from 27% to 2.3%' },
       { k: 'LLM systems', v: 'Intent parsing, multi-agent questioning, LoRA adapters' },
     ],
-    flagships: ['marl-maps', 'jobmatch', 'rag-document-qa'],
+    flagships: ['credresolve', 'marl-maps', 'jobmatch'],
   },
   {
     id: 'data',
@@ -84,6 +84,7 @@ export const ROLE: Record<RoleId, Role> = Object.fromEntries(ROLES.map((r) => [r
 // Which crafts each project shows, primary first. Most are mixed on purpose.
 export const PROJECT_ROLES: Record<string, RoleId[]> = {
   jobmatch: ['sde', 'ai', 'data'],
+  credresolve: ['ai', 'sde'],
   clinicq: ['sde', 'ai'],
   'marl-maps': ['ai'],
   'intelligent-interview': ['sde', 'ai'],

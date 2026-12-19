@@ -3,7 +3,7 @@ import WorkGrid from '@/components/WorkGrid';
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Six systems by Kumar Priyam across software, AI and data: semantic job matching, a WhatsApp clinic queue, a real-time interview platform, multi-agent RL for RAG and data pipelines.',
+  description: 'Seven systems by Kumar Priyam across software, AI and data: an autonomous product and engineering agent, semantic job matching, a WhatsApp clinic queue, a real-time interview platform, multi-agent RL for RAG and data pipelines.',
   alternates: { canonical: '/projects' },
 };
 
